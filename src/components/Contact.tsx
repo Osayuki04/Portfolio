@@ -16,7 +16,7 @@ const channels = [
 
 export function Contact() {
   return (
-    <Section id="contact" tone="deep" ariaLabelledby="contact-title">
+    <Section id="contact" tone="ink" ariaLabelledby="contact-title">
       <Reveal>
         <BigHeading id="contact-title" text="Get in touch today" lines={["Get in touch", "today"]} />
       </Reveal>
@@ -35,10 +35,10 @@ export function Contact() {
           />
         </Reveal>
 
-        {/* Text card on black. */}
+        {/* Text card on dark green. */}
         <Reveal
           delay={0.04}
-          className="tone-ink flex min-w-0 flex-col justify-center rounded-3xl p-7 sm:p-10"
+          className="tone-deep flex min-w-0 flex-col justify-center rounded-3xl p-7 sm:p-10"
         >
           <p className="font-display text-[clamp(2rem,3vw,3rem)] font-bold leading-[1] tracking-[-0.04em]">
             Have a role in mind?

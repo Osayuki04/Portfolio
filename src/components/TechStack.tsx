@@ -5,7 +5,7 @@ import { techStack } from "@/lib/data";
 
 export function TechStack() {
   return (
-    <Section id="tech" tone="ink" ariaLabelledby="tech-title">
+    <Section id="tech" tone="deep" ariaLabelledby="tech-title">
       <Reveal>
         <BigHeading id="tech-title" text="Tools I build with" lines={["Tools I", "build with"]} />
       </Reveal>

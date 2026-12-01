@@ -17,9 +17,16 @@ const pills = [
   { label: "X", href: profile.socials.x.url },
 ] as const;
 
-export function Footer() {
+/**
+ * `tone` lets a page pick the footer colour so it always contrasts with the
+ * section above it: black after the homepage's dark-green Support section,
+ * dark green on the all-black subpages.
+ */
+export function Footer({ tone = "ink" }: { tone?: "ink" | "deep" } = {}) {
   return (
-    <footer className="tone-deep relative -mt-10 flex min-h-dvh flex-col rounded-t-[2rem] sm:-mt-12 sm:rounded-t-[3rem]">
+    <footer
+      className={`tone-${tone} relative -mt-10 flex min-h-dvh flex-col rounded-t-[2rem] sm:-mt-12 sm:rounded-t-[3rem]`}
+    >
       <div className="flex w-full flex-1 flex-col justify-between container-px pt-20 pb-8 sm:pt-28">
         {/* Scattered outline pills; each fills green on hover. */}
         <nav aria-label="Social" className="hidden grid-cols-12 items-center gap-y-6 sm:grid">

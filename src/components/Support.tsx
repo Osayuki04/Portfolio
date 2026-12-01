@@ -17,7 +17,7 @@ const supportMetrics = mexo.metrics.filter((m) =>
 
 export function Support() {
   return (
-    <Section id="support" tone="ink" ariaLabelledby="support-title">
+    <Section id="support" tone="deep" ariaLabelledby="support-title">
       <Reveal>
         <BigHeading id="support-title" text="Support My Journey" lines={["Support", "my journey"]} />
       </Reveal>

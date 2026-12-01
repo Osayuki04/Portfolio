@@ -5,6 +5,7 @@ import { Services } from "@/components/Services";
 import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
 import { Content } from "@/components/Content";
+import { Resources } from "@/components/Resources";
 import { TechStack } from "@/components/TechStack";
 import { Contact } from "@/components/Contact";
 import { Support } from "@/components/Support";
@@ -31,6 +32,7 @@ export default function Home() {
         <Experience />
         <About />
         <Content />
+        <Resources />
         <TechStack />
         <Contact />
         <Support />

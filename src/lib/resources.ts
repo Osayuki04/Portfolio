@@ -1,0 +1,91 @@
+// Free guides and downloads shown on the homepage and at /resources.
+//
+// To add or publish a guide:
+//   1. Drop the PDF into `public/guides/` using the exact `file` name below
+//      (for the IDE guide: `public/guides/The-IDE-Guide.pdf`).
+//   2. Optionally add a cover image to the same folder and set `coverImage`.
+//      Without one, the guide uses the designed cover built from `cover`.
+//   3. Rebuild / redeploy. Preview and download switch on automatically once
+//      the file exists; until then the guide shows "PDF coming soon".
+//
+// Add a new guide by appending another object to `resources`.
+
+export type Resource = {
+  slug: string;
+  title: string;
+  /** Second, bolder line of the title. */
+  titleEmphasis?: string;
+  subtitle: string;
+  description: string;
+  /** File name inside public/guides/. */
+  file: string;
+  format: "PDF";
+  /** e.g. "December 2026 edition". */
+  edition?: string;
+  pages?: number;
+  /** Optional cover image inside public/guides/ (e.g. "ide-guide-cover.png"). */
+  coverImage?: string;
+  /** Designed cover, used when there is no coverImage. Mirrors the guide's own cover. */
+  cover: {
+    number: string;
+    caption: string;
+    items: string[];
+    /** Vertical title on the light spine. */
+    spine?: string;
+    /** Small date at the foot of the spine, e.g. "Dec 2026". */
+    date?: string;
+    author?: string;
+  };
+  inside: string[];
+  tags: string[];
+};
+
+export const resources: Resource[] = [
+  {
+    slug: "ide-guide",
+    title: "The ten best IDEs,",
+    titleEmphasis: "ranked for what you build.",
+    subtitle: "Vibecoding, Python, Java, JavaScript and C.",
+    description:
+      "A free 76-page guide that ranks ten code editors for the work you actually do, then walks you through installing and setting up the right one.",
+    file: "The-IDE-Guide.pdf",
+    format: "PDF",
+    edition: "December 2026 edition",
+    pages: 76,
+    cover: {
+      number: "10",
+      caption: "Editors, ranked and set up",
+      items: [
+        "Cursor",
+        "Visual Studio Code",
+        "Google Antigravity",
+        "Devin Desktop",
+        "Zed",
+        "IntelliJ IDEA",
+        "PyCharm",
+        "WebStorm",
+        "CLion",
+        "Visual Studio 2026",
+      ],
+      spine: "The IDE Guide",
+      date: "Dec 2026",
+      author: "Osayuki Obazee",
+    },
+    // From the guide's contents page and "How to use this guide".
+    inside: [
+      "A leaderboard scoring ten editors out of 10 for vibecoding, Python, Java, JavaScript and C, with the best pick in each.",
+      "Rankings by use, so you can narrow the field to one or two editors.",
+      "A chapter per editor: install it step by step, then add only the extensions you need.",
+      "Toolchain setup, a quick picker and honorable mentions.",
+      "Windows steps, plus the macOS and Linux route in every chapter.",
+    ],
+    tags: ["IDEs", "Vibecoding", "Python", "Java", "JavaScript", "C"],
+  },
+];
+
+export function getResource(slug: string): Resource | undefined {
+  return resources.find((r) => r.slug === slug);
+}
+
+/** Public URL of a guide's file. */
+export const resourceUrl = (r: Resource) => `/guides/${r.file}`;
