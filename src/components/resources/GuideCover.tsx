@@ -25,6 +25,8 @@ export function GuideCover({
   className?: string;
 }) {
   const { cover } = resource;
+  // Long lists (e.g. 15 entries) use tighter rows so every entry still fits.
+  const dense = cover.items.length > 10;
 
   return (
     <div className={`relative [container-type:inline-size] ${className}`}>
@@ -66,11 +68,13 @@ export function GuideCover({
                 {cover.caption}
               </p>
 
-              <ol className="mt-[5cqw] border-t border-white/15">
+              <ol className={`border-t border-white/15 ${dense ? "mt-[3.5cqw]" : "mt-[5cqw]"}`}>
                 {cover.items.map((item, i) => (
                   <li
                     key={item}
-                    className="flex items-baseline gap-[2.5cqw] border-b border-white/15 py-[1.35cqw] text-[2.9cqw]"
+                    className={`flex items-baseline gap-[2.5cqw] border-b border-white/15 ${
+                      dense ? "py-[0.75cqw] text-[2.4cqw]" : "py-[1.35cqw] text-[2.9cqw]"
+                    }`}
                   >
                     <span className="font-mono text-[#3ccb7f] tabular">
                       {String(i + 1).padStart(2, "0")}

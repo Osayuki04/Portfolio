@@ -40,7 +40,53 @@ export type Resource = {
   tags: string[];
 };
 
+// Newest first: the first guide is the one featured on the homepage.
 export const resources: Resource[] = [
+  {
+    slug: "learning-python",
+    title: "15 places to learn Python.",
+    titleEmphasis: "100 projects to build.",
+    subtitle: "From your first line of code to AI agents.",
+    description:
+      "A free 49-page guide to the 15 best places to learn Python, plus 100 projects to build, from your first script to AI agents.",
+    file: "Learning-Python.pdf",
+    format: "PDF",
+    edition: "December 2026 edition",
+    pages: 49,
+    cover: {
+      number: "15",
+      caption: "Places to learn + 100 projects",
+      items: [
+        "freeCodeCamp",
+        "30 Days of Python",
+        "Programming with Mosh",
+        "Bro Code",
+        "The Odin Project",
+        "ML for Beginners",
+        "CS50P",
+        "Python for Everybody",
+        "Automate the Boring Stuff",
+        "Helsinki Python MOOC",
+        "Corey Schafer",
+        "Real Python",
+        "Kaggle Learn",
+        "Exercism",
+        "Official Python Tutorial",
+      ],
+      spine: "Learning Python",
+      date: "Dec 2026",
+      author: "Osayuki Obazee",
+    },
+    // From the guide's contents page and "How to use this guide".
+    inside: [
+      "15 places to learn Python, compared by format, cost and level.",
+      "How to pick one by the way you learn, plus a 16-week roadmap.",
+      "100 projects in four tiers: beginner, intermediate, advanced, and AI and machine learning.",
+      "Each project lists its scope, key features, a time estimate and the libraries that help.",
+      "Setup basics: installing Python, managing packages with uv or venv, and picking an editor.",
+    ],
+    tags: ["Python", "Learning", "Projects", "AI", "Beginners"],
+  },
   {
     slug: "ide-guide",
     title: "The ten best IDEs,",
