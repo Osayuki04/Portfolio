@@ -43,6 +43,51 @@ export type Resource = {
 // Newest first: the first guide is the one featured on the homepage.
 export const resources: Resource[] = [
   {
+    slug: "learning-javascript",
+    title: "15 places to learn JavaScript.",
+    titleEmphasis: "100 projects to build.",
+    subtitle: "From your first line of code to AI agents.",
+    description:
+      "A free 49-page guide to the 15 best places to learn JavaScript, plus 100 projects to build, from your first script to AI agents.",
+    file: "Learning-JavaScript.pdf",
+    format: "PDF",
+    edition: "December 2026 edition",
+    pages: 49,
+    cover: {
+      number: "15",
+      caption: "Places to learn + 100 projects",
+      items: [
+        "freeCodeCamp",
+        "30 Days of JavaScript",
+        "SuperSimpleDev",
+        "Bro Code",
+        "Programming with Mosh",
+        "MDN",
+        "javascript.info",
+        "The Odin Project",
+        "Eloquent JavaScript",
+        "Scrimba",
+        "web.dev Learn JavaScript",
+        "JavaScript30",
+        "Exercism",
+        "You Don't Know JS Yet",
+        "Full Stack Open",
+      ],
+      spine: "Learning JavaScript",
+      date: "Dec 2026",
+      author: "Osayuki Obazee",
+    },
+    // From the guide's contents page and "How to use this guide".
+    inside: [
+      "15 places to learn JavaScript, compared by format, cost and level.",
+      "How to pick one by the way you learn, plus a 16-week roadmap.",
+      "100 projects in four tiers: beginner, intermediate, advanced, and AI and machine learning.",
+      "Each project lists its scope, key features, a time estimate and the libraries that help.",
+      "Setup basics: running JavaScript in the browser console, installing Node.js and npm, and picking an editor.",
+    ],
+    tags: ["JavaScript", "Learning", "Projects", "Web", "AI", "Beginners"],
+  },
+  {
     slug: "learning-python",
     title: "15 places to learn Python.",
     titleEmphasis: "100 projects to build.",
