@@ -43,6 +43,46 @@ export type Resource = {
 // Newest first: the first guide is the one featured on the homepage.
 export const resources: Resource[] = [
   {
+    slug: "linkedin-playbook",
+    title: "Build a LinkedIn profile that gets found.",
+    titleEmphasis: "Learn from 80 real student profiles.",
+    subtitle: "For computer science, cybersecurity and IT students.",
+    description:
+      "A free 55-page playbook for building a LinkedIn profile recruiters find, section by section, with 80 real student profiles to learn from.",
+    file: "The-CS-LinkedIn-Playbook.pdf",
+    format: "PDF",
+    edition: "December 2026 edition",
+    pages: 55,
+    cover: {
+      number: "80",
+      caption: "Student profiles + the full playbook",
+      items: [
+        "Profile photo and 5 headshot tools",
+        "Banner: layouts, tools, 8 AI prompts",
+        "About section formula + examples",
+        "Headlines, experience, skills",
+        "Networking and message templates",
+        "Posting and finding internships",
+        "50 computer science profiles",
+        "20 cybersecurity profiles",
+        "10 IT profiles",
+        "The final checklist",
+      ],
+      spine: "CS LinkedIn Playbook",
+      date: "Dec 2026",
+      author: "Osayuki Obazee",
+    },
+    // From the playbook's contents page and "How to use this playbook".
+    inside: [
+      "The first impression: your photo, five ways to get a pro headshot, your banner with AI prompts, and an About section formula.",
+      "The rest of your profile: headline, settings that matter, experience, projects, Featured, skills and certificates.",
+      "Networking without being awkward, posting as a student, and finding internships on LinkedIn.",
+      "80 real student profiles to learn from: 50 computer science, 20 cybersecurity and 10 IT.",
+      "A one-week plan and a final checklist. No experience needed: projects, clubs and hackathons all count.",
+    ],
+    tags: ["LinkedIn", "Careers", "Internships", "Computer Science", "Cybersecurity", "IT"],
+  },
+  {
     slug: "learning-javascript",
     title: "15 places to learn JavaScript.",
     titleEmphasis: "100 projects to build.",
