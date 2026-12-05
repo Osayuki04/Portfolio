@@ -52,13 +52,13 @@ export async function Content() {
       </div>
 
       {covers.length > 0 && (
-        <ul className="no-scrollbar relative -mx-4 mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0">
+        <ul className="no-scrollbar relative mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0">
           {covers.map((item, i) => (
             <Reveal
               as="li"
               key={item.id}
               delay={i * 0.06}
-              className="w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-auto"
+              className="w-full shrink-0 snap-start snap-always sm:w-[calc((100%-0.75rem)/2)] lg:w-auto"
             >
               <Cover item={item} fallback={FALLBACK_COVERS[i % FALLBACK_COVERS.length]} />
             </Reveal>

@@ -4,19 +4,25 @@ import { Section } from "@/components/ui/Section";
 import { BigHeading } from "@/components/ui/BigHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { GuideCover } from "@/components/resources/GuideCover";
-import { GuideActions } from "@/components/resources/GuideActions";
 import { resources } from "@/lib/resources";
-import { hasCoverImage, isResourceAvailable } from "@/lib/resourceFiles";
+import { hasCoverImage } from "@/lib/resourceFiles";
+
+// Where each cover sits in the fanned stack: back left, back middle, front right.
+const FAN = [
+  "left-0 top-[16%] z-0 -rotate-[13deg]",
+  "left-[21%] top-0 z-10 -rotate-[5deg]",
+  "left-[42%] top-[13%] z-20 rotate-[4deg]",
+] as const;
 
 /*
-  Homepage "Free guides I made": the newest guide as a bright green panel
-  with its cover rising out of it (after the IDE guide's own landing page),
-  plus a link to every guide at /resources.
+  Homepage "Free guides I made": one green panel about the guides as a whole
+  (the copy stays the same as guides are added), with the three newest covers
+  fanned out like a stack of books, linking to /resources.
 */
 export function Resources() {
-  const [featured, ...rest] = resources;
-  if (!featured) return null;
-  const available = isResourceAvailable(featured);
+  if (resources.length === 0) return null;
+  // Oldest of the three at the back, newest in front.
+  const stack = resources.slice(0, 3).reverse();
 
   return (
     <Section id="resources" tone="ink" ariaLabelledby="resources-title">
@@ -26,50 +32,46 @@ export function Resources() {
 
       <Reveal delay={0.05} className="mt-14 sm:mt-20">
         <article className="relative overflow-hidden rounded-[2rem] bg-[#3ccb7f] text-[#03140b] sm:rounded-[2.5rem]">
-          <div className="grid items-center gap-12 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12 lg:px-16 lg:py-16">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.1em] font-semiwide">
-                {featured.edition ? `${featured.edition} · ` : ""}Free {featured.format} guide
-              </p>
-              <h3 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.035em]">
-                <span className="block font-medium">{featured.title}</span>
-                {featured.titleEmphasis && (
-                  <span className="block font-black">{featured.titleEmphasis}</span>
-                )}
+          <div className="grid items-center gap-12 px-5 py-12 min-[400px]:px-6 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:px-16 lg:py-16">
+            <div className="min-w-0">
+              <h3 className="font-display text-[clamp(1.85rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.035em]">
+                <span className="block font-medium">Guides for</span>
+                <span className="block font-black">students who build.</span>
               </h3>
               <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#03140b]/80">
-                {featured.subtitle}
+                Practical guides on coding, tools and careers. Read any of them in your browser,
+                then download the PDF for free.
               </p>
               <div className="mt-8">
-                <GuideActions resource={featured} available={available} tone="onGreen" />
+                <Link
+                  href="/resources"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#03140b] px-6 py-3.5 text-sm font-semibold text-[#3ccb7f] transition-colors duration-200 hover:bg-[#0b2a1c]"
+                >
+                  Browse all guides
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
               </div>
             </div>
 
-            {/* The full cover, with its page-count badge. */}
+            {/* The newest covers, fanned out like a stack of books. */}
             <Link
-              href={`/resources/${featured.slug}`}
-              aria-label={`Open the ${featured.title} ${featured.titleEmphasis ?? ""} guide`}
-              className="group mx-auto w-[min(86%,22rem)] transition-transform duration-500 ease-out hover:-translate-y-2 lg:w-full lg:max-w-[22rem]"
+              href="/resources"
+              aria-label="See all free guides"
+              className="group relative mx-auto aspect-[1/1] w-[min(100%,30rem)] lg:w-full"
             >
-              <GuideCover resource={featured} coverImage={hasCoverImage(featured)} showPages />
+              {stack.map((resource, i) => (
+                <div
+                  key={resource.slug}
+                  className={`absolute w-[56%] transition-transform duration-500 ease-out group-hover:-translate-y-2 ${
+                    FAN[i + (3 - stack.length)]
+                  }`}
+                >
+                  <GuideCover resource={resource} coverImage={hasCoverImage(resource)} />
+                </div>
+              ))}
             </Link>
           </div>
         </article>
-      </Reveal>
-
-      <Reveal delay={0.1} className="mt-24 flex flex-wrap items-center justify-between gap-4 sm:mt-28">
-        <p className="max-w-xl text-base leading-relaxed text-muted">
-          {rest.length > 0
-            ? `${resources.length} free guides so far, with more on the way.`
-            : "More guides are on the way. Each one is free to preview and download."}
-        </p>
-        <Link
-          href="/resources"
-          className="group inline-flex items-center gap-3 rounded-full bg-content px-6 py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-background transition-colors duration-200 hover:bg-accent hover:text-on-accent"
-        >
-          All resources
-          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </Link>
       </Reveal>
     </Section>
   );

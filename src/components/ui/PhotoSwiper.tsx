@@ -9,7 +9,7 @@ export type SwiperPhoto = { src: string; alt: string; pos?: string };
 
 /**
  * A row of tall photos that shows as many as fit and swipes the rest:
- *   phones        one at a time (the next one peeks in)
+ *   phones        one at a time, full width
  *   sm – 2xl      two at a time
  *   2xl and up    all three side by side, no swiping
  * Swipe or drag on touch, or use the arrows. The arrows and dots hide once
@@ -73,13 +73,13 @@ export function PhotoSwiper({
             as="li"
             key={photo.src}
             delay={0.06 + i * 0.05}
-            className="relative aspect-[3/4] w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl bg-card sm:w-[calc((100%-0.75rem)/2)] sm:rounded-3xl 2xl:w-auto"
+            className="relative aspect-[3/4] w-full shrink-0 snap-start snap-always overflow-hidden rounded-2xl bg-card sm:w-[calc((100%-0.75rem)/2)] sm:rounded-3xl 2xl:w-auto"
           >
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="(max-width: 640px) 85vw, (max-width: 1536px) 50vw, 33vw"
+              sizes="(max-width: 640px) 100vw, (max-width: 1536px) 50vw, 33vw"
               className="object-cover"
               style={{ objectPosition: photo.pos }}
             />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -12,23 +12,10 @@ import { projects } from "@/lib/projects";
 import { ProjectImage } from "@/components/projects/ProjectImage";
 import { ProgressSegments, useAutoCycle } from "@/components/motion/useAutoCycle";
 
-const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "web", label: "Web platforms" },
-  { id: "game", label: "Game" },
-] as const;
-
-type FilterId = (typeof FILTERS)[number]["id"];
-
-const isGame = (p: (typeof projects)[number]) => p.liveLabel === "Play Game";
-
 export function Projects() {
-  const [filter, setFilter] = useState<FilterId>("all");
   const trackRef = useRef<HTMLDivElement>(null);
 
-  const shown = projects.filter((p) =>
-    filter === "all" ? true : filter === "game" ? isGame(p) : !isGame(p)
-  );
+  const shown = projects;
 
   // Auto-scroll: move to the next card every 4.5s; pauses on hover / focus /
   // off screen, and never runs for reduced-motion users.
@@ -81,33 +68,9 @@ export function Projects() {
       <div {...bind}>
       <Reveal
         delay={0.05}
-        className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border-strong pt-6 sm:mt-20"
+        className="mt-14 flex items-center justify-end gap-4 border-t border-border-strong pt-6 sm:mt-20"
       >
-        <div
-          role="group"
-          aria-label="Filter projects"
-          className="flex rounded-full border border-border-strong p-1"
-        >
-          {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              aria-pressed={filter === f.id}
-              onClick={() => {
-                // A new filter starts again from the first card.
-                setFilter(f.id);
-                select(0);
-              }}
-              className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.04em] transition-colors duration-200 sm:px-5 ${
-                filter === f.id ? "bg-content text-background" : "text-muted hover:text-content"
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="hidden gap-2 sm:flex">
+        <div className="flex gap-2">
           <RoundButton label="Previous project" onClick={() => select(active - 1)}>
             <ArrowLeft className="size-4" />
           </RoundButton>
@@ -132,7 +95,7 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex w-[85%] shrink-0 snap-start flex-col sm:w-[58%] lg:w-[44%]"
+            className="relative flex w-full shrink-0 snap-start snap-always flex-col sm:w-[58%] lg:w-[44%]"
           >
             <Link href={`/projects/${project.slug}`} className="group block">
               <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-card shadow-[0_24px_48px_-28px_rgba(10,13,11,0.45)]">
@@ -141,7 +104,7 @@ export function Projects() {
                     src={project.image}
                     alt={`${project.name} screenshot`}
                     fill
-                    sizes="(max-width: 1024px) 85vw, 44vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 58vw, 44vw"
                     className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (

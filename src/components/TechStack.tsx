@@ -18,7 +18,7 @@ export function TechStack() {
       </Reveal>
 
       {/* One tall card per category, so the section is filled edge to edge. */}
-      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {techStack.map((group, i) => (
           <Reveal
             key={group.category}
@@ -27,11 +27,11 @@ export function TechStack() {
               i === 0 ? "bg-accent text-on-accent" : "bg-card"
             }`}
           >
-            <div className="flex items-baseline justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-[0.08em] font-semiwide">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="min-w-0 text-xs font-bold uppercase tracking-[0.08em] font-semiwide">
                 {group.category}
               </h3>
-              <span className="font-mono text-xs opacity-60 tabular">
+              <span className="shrink-0 font-mono text-xs opacity-60 tabular">
                 {String(group.items.length).padStart(2, "0")}
               </span>
             </div>
@@ -39,7 +39,7 @@ export function TechStack() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="font-display text-[clamp(1.05rem,1.9vw,1.75rem)] font-bold leading-[1.08] tracking-[-0.025em]"
+                  className="font-display text-[clamp(1.25rem,1.9vw,1.75rem)] font-bold leading-[1.08] tracking-[-0.025em]"
                 >
                   {item}
                 </li>
