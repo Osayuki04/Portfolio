@@ -40,7 +40,7 @@ export async function Content() {
             <span className="text-faint">out in the open.</span>
           </p>
         </Reveal>
-        <Reveal delay={0.05} className="shrink-0">
+        <Reveal delay={0.05} className="flex shrink-0 justify-center sm:block">
           <Link
             href="/content"
             className="group inline-flex items-center gap-3 rounded-full bg-content px-6 py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-background transition-colors duration-200 hover:bg-accent hover:text-on-accent"

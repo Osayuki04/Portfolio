@@ -8,7 +8,7 @@ export const siteUrl = "https://osayukiobazee.com";
 export const siteName = "Osayuki Obazee";
 export const personName = "Osayuki Obazee";
 export const jobTitle = "Full Stack Developer";
-export const tagline = "Full Stack Developer & Founder of MEXO";
+export const tagline = "Full Stack Developer & Founder of MexoSports";
 
 export const socialUrls = [
   profile.socials.github.url,
@@ -34,7 +34,7 @@ export function personJsonLd() {
     image: abs(profile.avatarUrl),
     jobTitle,
     description:
-      "Osayuki Obazee (Yuki) is a full stack developer and founder of MEXO, from Edo State, Nigeria, studying Computer Science at the University of Wolverhampton.",
+      "Osayuki Obazee (Yuki) is a full stack developer and founder of MexoSports, from Edo State, Nigeria, studying Computer Science at the University of Wolverhampton.",
     email: `mailto:${profile.email}`,
     sameAs: socialUrls,
     nationality: { "@type": "Country", name: "Nigeria" },
@@ -56,7 +56,7 @@ export function personJsonLd() {
       "Product Engineering",
       "System Design",
     ],
-    worksFor: { "@type": "Organization", name: "MEXO" },
+    worksFor: { "@type": "Organization", name: "MexoSports" },
   };
 }
 

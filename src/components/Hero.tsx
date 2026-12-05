@@ -95,7 +95,7 @@ export function Hero() {
 
           {/* Desktop only: phones go straight from the role to the actions. */}
           <p className="mt-8 hidden max-w-xs text-base leading-relaxed text-muted lg:block">
-            Full stack developer and founder of MEXO. I build whole products, front to back.
+            Full stack developer and founder of MexoSports. I build whole products, front to back.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:mt-8 lg:justify-start">

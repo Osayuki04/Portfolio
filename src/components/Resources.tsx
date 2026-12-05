@@ -42,7 +42,7 @@ export function Resources() {
                 Practical guides on coding, tools and careers. Read any of them in your browser,
                 then download the PDF for free.
               </p>
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center sm:block">
                 <Link
                   href="/resources"
                   className="group inline-flex items-center gap-2 rounded-full bg-[#03140b] px-6 py-3.5 text-sm font-semibold text-[#3ccb7f] transition-colors duration-200 hover:bg-[#0b2a1c]"

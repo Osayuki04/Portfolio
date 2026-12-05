@@ -68,7 +68,7 @@ export function Projects() {
       <div {...bind}>
       <Reveal
         delay={0.05}
-        className="mt-14 flex items-center justify-end gap-4 border-t border-border-strong pt-6 sm:mt-20"
+        className="mt-14 flex items-center justify-center gap-4 border-t sm:justify-end border-border-strong pt-6 sm:mt-20"
       >
         <div className="flex gap-2">
           <RoundButton label="Previous project" onClick={() => select(active - 1)}>

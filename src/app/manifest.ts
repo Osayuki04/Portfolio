@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${siteName} - Full Stack Developer`,
     short_name: siteName,
     description:
-      "Full Stack Developer and Founder of MEXO. Building products end to end and sharing the journey publicly.",
+      "Full Stack Developer and Founder of MexoSports. Building products end to end and sharing the journey publicly.",
     start_url: "/",
     display: "standalone",
     background_color: "#041b18",

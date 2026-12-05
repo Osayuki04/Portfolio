@@ -36,7 +36,7 @@ export function About() {
 
          
 
-          <div className="mt-10">
+          <div className="mt-10 flex justify-center sm:block">
             <a
               href={profile.resumeUrl}
               download

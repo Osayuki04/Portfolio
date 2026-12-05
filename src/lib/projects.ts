@@ -47,7 +47,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "mexo",
-    name: "MEXO",
+    name: "MexoSports",
     category: "Football Technology Platform",
     subtitle: "Football Platform",
     summary:
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       problem:
         "Football coverage is fragmented across dozens of sources. Fans jump between sites for news, transfers, scores, and team context with no single structured place that ties everything together.",
       solution:
-        "MEXO aggregates and structures football content into a single platform. News from multiple sources is normalized, categorized, mapped to teams and competitions, and made searchable through one centralized experience.",
+        "MexoSports aggregates and structures football content into a single platform. News from multiple sources is normalized, categorized, mapped to teams and competitions, and made searchable through one centralized experience.",
       systemDesign: [
         { label: "Client", value: "Next.js + Tailwind CSS" },
         { label: "API", value: "PHP REST API" },
@@ -107,7 +107,7 @@ export const projects: Project[] = [
         },
       ],
       impact:
-        "MEXO turns fragmented football coverage into one structured, searchable platform - processing thousands of articles across hundreds of teams and dozens of competitions, all from a unified content pipeline.",
+        "MexoSports turns fragmented football coverage into one structured, searchable platform - processing thousands of articles across hundreds of teams and dozens of competitions, all from a unified content pipeline.",
       roadmap: ["User Accounts", "Communities", "Predictions", "Match Tracking", "Personalized Feeds"],
       gallery: [
         { label: "Homepage", src: "/mexo1.jpeg" },

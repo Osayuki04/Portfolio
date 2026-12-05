@@ -31,7 +31,7 @@ export function GuideActions({
 
   if (!available) {
     return (
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
         <span
           aria-disabled="true"
           className={`inline-flex cursor-not-allowed items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold opacity-70 ${
@@ -55,7 +55,7 @@ export function GuideActions({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
       <a
         href={resourceUrl(resource)}
         download

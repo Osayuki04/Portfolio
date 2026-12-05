@@ -21,9 +21,9 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const title = "Osayuki Obazee - Full Stack Developer & Founder of MEXO";
+const title = "Osayuki Obazee - Full Stack Developer & Founder of MexoSports";
 const description =
-  "Osayuki Obazee (Yuki) is a full stack developer and founder of MEXO. From Edo State, Nigeria, now studying Computer Science at the University of Wolverhampton.";
+  "Osayuki Obazee (Yuki) is a full stack developer and founder of MexoSports. From Edo State, Nigeria, now studying Computer Science at the University of Wolverhampton.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "Osayuki",
     "Obazee",
     "Full Stack Developer",
-    "MEXO",
+    "MexoSports",
     "Yibera",
     "Football platform",
     "Hospital Management System",

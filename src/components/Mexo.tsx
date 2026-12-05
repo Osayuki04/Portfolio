@@ -32,7 +32,7 @@ export function Mexo() {
               M
             </span>
             <div>
-              <h2 className="heading-tech text-3xl sm:text-4xl lg:text-5xl">MEXO</h2>
+              <h2 className="heading-tech text-3xl sm:text-4xl lg:text-5xl">MexoSports</h2>
               <p className="label-tech mt-1 text-mexo">Football Platform</p>
             </div>
           </div>

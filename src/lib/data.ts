@@ -1,7 +1,7 @@
 export const profile = {
   name: "Dave",
   alias: "Yuki",
-  roles: ["Full Stack Developer, Founder of MEXO"],
+  roles: ["Full Stack Developer, Founder of MexoSports"],
   email: "wised4536@gmail.com",
   resumeUrl: "/resume.pdf",
   avatarUrl: "/yukipic.jpeg",
@@ -32,7 +32,7 @@ export const capabilities = [
   {
     title: "Full stack products",
     detail:
-      "Whole products shipped end to end: interface, API, database and deploy. MEXO, Jerkspots, Yibera and AlphaBuild were all built this way.",
+      "Whole products shipped end to end: interface, API, database and deploy. MexoSports, Jerkspots, Yibera and AlphaBuild were all built this way.",
   },
   {
     title: "Frontend engineering",
@@ -47,7 +47,7 @@ export const capabilities = [
   {
     title: "Database design",
     detail:
-      "MySQL, PostgreSQL and MongoDB schemas, plus Redis caching and query tuning, like the fix that cut a MEXO endpoint from 4.9s to 0.4s.",
+      "MySQL, PostgreSQL and MongoDB schemas, plus Redis caching and query tuning, like the fix that cut a MexoSports endpoint from 4.9s to 0.4s.",
   },
   {
     title: "Cloud & DevOps",
@@ -73,7 +73,7 @@ export const capabilities = [
 
 export const aboutStats = [
   { value: "2+", label: "Years Building" },
-  { value: "MEXO", label: "Founder" },
+  { value: "MexoSports", label: "Founder" },
   { value: "Frontend", label: "Development Tutor" },
   { value: "30 Days", label: "Of PHP Creator" },
   { value: "Public", label: "Builder" },
@@ -85,7 +85,7 @@ export const mexo = {
   problem:
     "Football coverage is fragmented across dozens of sources. Fans jump between sites for news, transfers, scores, and team context - with no single, structured place that ties it all together.",
   solution:
-    "MEXO aggregates and structures football content into a single platform - normalizing news from many sources, mapping it to teams and competitions, and making it searchable and browsable in one place.",
+    "MexoSports aggregates and structures football content into a single platform - normalizing news from many sources, mapping it to teams and competitions, and making it searchable and browsable in one place.",
   systemDesign: [
     { layer: "Client", detail: "Next.js + Tailwind - fast, SEO-friendly pages" },
     { layer: "API", detail: "PHP / REST endpoints serving structured data" },
@@ -149,7 +149,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     role: "Founder & Full-Stack Engineer",
-    company: "MEXO",
+    company: "MexoSports",
     period: "May 2026 – Present",
     summary:
       "Turned an ambiguous idea into a live football data platform with real users, used by 100+ registered users.",
@@ -259,7 +259,7 @@ export const content = [
   {
     title: "Developer Journey Posts",
     description:
-      "Honest write-ups on the wins, bugs, and decisions behind building MEXO in public.",
+      "Honest write-ups on the wins, bugs, and decisions behind building MexoSports in public.",
     tag: "Writing",
   },
   {
@@ -274,7 +274,7 @@ export const content = [
   },
   {
     title: "Product Building Updates",
-    description: "Feature-by-feature updates as MEXO grows, shared openly with the community.",
+    description: "Feature-by-feature updates as MexoSports grows, shared openly with the community.",
     tag: "Updates",
   },
 ] as const;
