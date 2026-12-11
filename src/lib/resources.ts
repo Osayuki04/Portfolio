@@ -43,6 +43,57 @@ export type Resource = {
 // Newest first: the first guide is the one featured on the homepage.
 export const resources: Resource[] = [
   {
+    slug: "projects-that-get-you-hired",
+    title: "20 portfolio projects.",
+    titleEmphasis: "Real problems. Real depth.",
+    subtitle: "Built for the UK graduate and junior market.",
+    description:
+      "A free 53-page guide to 20 portfolio projects for computer science students and graduates, each with a real problem, real depth and a four-week build plan.",
+    file: "Projects-That-Get-You-Hired.pdf",
+    format: "PDF",
+    edition: "December 2026 edition",
+    pages: 53,
+    cover: {
+      number: "20",
+      caption: "Projects with story + depth",
+      items: [
+        "Ask Student Services",
+        "Renters' Rights Checker",
+        "Supply Chain Transparency Graph",
+        "Companies House Red-Flag Finder",
+        "Dependency PR Triage Bot",
+        "The 8am Phone Line",
+        "Lecture Recall",
+        "Review Panel With a Scoreboard",
+        "Receipts to HMRC",
+        "Accessibility Auditor",
+        "Private Caseworker Assistant",
+        "Commute MCP Server",
+        "ShiftSwap",
+        "Lift Dispatch Lab",
+        "Meet: Group Scheduling Engine",
+        "Honest Survey",
+        "Open Ledger for Small Charities",
+        "Campus Textbook Marketplace",
+        "Label Lens",
+        "Remember: Spaced Repetition",
+      ],
+      // Two lines, like the guide's own spine.
+      spine: "Projects that\nget you hired",
+      date: "Dec 2026",
+      author: "Osayuki Obazee",
+    },
+    // From the guide's contents page and "How to use this guide".
+    inside: [
+      "20 project ideas, each starting from a real problem people have, with enough depth to talk about for half an hour.",
+      "Part one, AI engineering: RAG, agents, voice, multimodal search, evaluation and MCP servers.",
+      "Part two, systems and product: real-time messaging, algorithms, privacy, payments and offline-first apps.",
+      "For every project: the story, the architecture and stack, the four hardest parts, a four-week plan and the metrics to report.",
+      "What UK employers want now, how to pick a project by the job you want, and how to present it so it gets read.",
+    ],
+    tags: ["Portfolio", "Projects", "Careers", "AI", "Full stack", "UK"],
+  },
+  {
     slug: "linkedin-playbook",
     title: "Build a LinkedIn profile that gets found.",
     titleEmphasis: "Learn from 80 real student profiles.",

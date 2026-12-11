@@ -25,8 +25,10 @@ export function GuideCover({
   className?: string;
 }) {
   const { cover } = resource;
-  // Long lists (e.g. 15 entries) use tighter rows so every entry still fits.
-  const dense = cover.items.length > 10;
+  // Long lists use tighter rows so every entry still fits: 11-15 entries are
+  // dense, 16+ (e.g. 20) are compact and also shrink the big number.
+  const compact = cover.items.length > 15;
+  const dense = !compact && cover.items.length > 10;
 
   return (
     <div className={`relative [container-type:inline-size] ${className}`}>
@@ -47,7 +49,7 @@ export function GuideCover({
             <div className="flex w-[30%] shrink-0 flex-col items-start justify-end bg-[#eceee8] px-[3.5cqw] pb-[5cqw] text-[#0b0d0c]">
               {cover.spine && (
                 <p
-                  className="font-display font-black uppercase leading-[0.82] tracking-[-0.01em] font-condensed [writing-mode:vertical-rl] rotate-180 text-[11cqw]"
+                  className="font-display font-black uppercase leading-[0.82] tracking-[-0.01em] font-condensed whitespace-pre-line [writing-mode:vertical-rl] rotate-180 text-[11cqw]"
                 >
                   {cover.spine}
                 </p>
@@ -60,20 +62,24 @@ export function GuideCover({
             </div>
 
             {/* Cover page */}
-            <div className="flex min-w-0 flex-1 flex-col bg-[#0b0d0c] px-[6.5cqw] pt-[8cqw] pb-[5cqw] text-[#edf2ee]">
-              <p className="font-display font-black leading-[0.8] tracking-[-0.04em] text-[#3ccb7f] font-condensed text-[24cqw]">
+            <div className={`flex min-w-0 flex-1 flex-col bg-[#0b0d0c] px-[6.5cqw] ${compact ? "pt-[6cqw]" : "pt-[8cqw]"} pb-[5cqw] text-[#edf2ee]`}>
+              <p className={`font-display font-black leading-[0.8] tracking-[-0.04em] text-[#3ccb7f] font-condensed ${compact ? "text-[18cqw]" : "text-[24cqw]"}`}>
                 {cover.number}
               </p>
               <p className="mt-[3.5cqw] font-mono uppercase tracking-[0.2em] text-[#edf2ee]/85 text-[2.2cqw]">
                 {cover.caption}
               </p>
 
-              <ol className={`border-t border-white/15 ${dense ? "mt-[3.5cqw]" : "mt-[5cqw]"}`}>
+              <ol className={`border-t border-white/15 ${compact ? "mt-[2.5cqw]" : dense ? "mt-[3.5cqw]" : "mt-[5cqw]"}`}>
                 {cover.items.map((item, i) => (
                   <li
                     key={item}
                     className={`flex items-baseline gap-[2.5cqw] border-b border-white/15 ${
-                      dense ? "py-[0.75cqw] text-[2.4cqw]" : "py-[1.35cqw] text-[2.9cqw]"
+                      compact
+                        ? "py-[0.4cqw] text-[2.05cqw] leading-[1.25]"
+                        : dense
+                          ? "py-[0.75cqw] text-[2.4cqw]"
+                          : "py-[1.35cqw] text-[2.9cqw]"
                     }`}
                   >
                     <span className="font-mono text-[#3ccb7f] tabular">
